@@ -3,7 +3,7 @@
 **灵感，落于笔尖。** A local-first notebook for ink, Markdown and the ideas in between.
 
 [![Deploy to GitHub Pages](https://github.com/whwdzg/Paligraph-Canvas/actions/workflows/deploy.yml/badge.svg)](https://github.com/whwdzg/Paligraph-Canvas/actions/workflows/deploy.yml)
-![Version](https://img.shields.io/badge/version-1.18.0-2b7fff)
+![Version](https://img.shields.io/badge/version-1.18.1-2b7fff)
 ![License](https://img.shields.io/badge/license-GPL--3.0--or--later-4c1)
 
 Paligraph Canvas 是一个基于 Web 的笔记绘图软件：一张无限画布、一套接近 Apple Notes 的悬浮工具栏、Fluent Design Sun Valley 的材质，以及可选的液态玻璃（liquid glass）质感。它把笔迹数据和 Markdown 都留在这台设备上，并可以在需要时导出为 PDF 或 Markdown。
@@ -44,7 +44,7 @@ Paligraph Canvas 是一个基于 Web 的笔记绘图软件：一张无限画布�
 - 荧光笔支持自由绘制与**直线**两种模式，颜色、宽度独立设置。
 - **图形纠正**：画完直线、矩形、正方形、正圆、椭圆、三角形、正三角形、菱形、五角星、勾或叉后按住笔尖停留，松手时自动吸附为干净图形。
 - **插入图形**：底部工具栏新增图形库，包含直线、箭头、矩形、正方形、椭圆、正圆、三角形、正三角形、菱形、五角星、五边形、六边形、勾、叉；悬浮面板使用圆角磨砂玻璃，插入后自动选中，可移动、旋转、缩放。
-- **插入文字**：顶栏文字按钮打开文字编辑器，可选择字体、字号、颜色、粗体和斜体；多行文字自动换行，插入后是可移动、旋转、再次编辑的文字块。
+- **插入文字**：顶栏文字按钮打开文字编辑器，可选择字体、字号、颜色、粗体和斜体；多行文字自动换行，插入后是可移动、旋转、缩放、再次编辑的文字块。
 - **手写数学**：用套索选中笔迹后点击浮动工具条的数学按钮；支持未知数、方程组、求导、求和、对数、指数等高级运算，识别结果可修正并实时求解。
 - 橡皮支持**按笔迹擦**（整条笔画）与**像素擦**（只擦除触及区域），也可以一键清空画布。
 - 手写笔适配：Pointer Events 压感、合并事件、手掌防误触、笔杆侧键临时切换为橡皮。
@@ -87,6 +87,7 @@ Paligraph Canvas 是一个基于 Web 的笔记绘图软件：一张无限画布�
 - 内置无衬线、衬线、等宽、手写、圆体五种字体栈，包含中英文回退；字号 12–96 px。
 - 多行文本自动换行，插入到画布中心并自动选中，可拖动、旋转、复制和撤销。
 - 选中文字块后点击浮动工具条的**编辑文字**按钮，可修改原文、字体和字号；文字块保留同一个对象 ID，并保持中心位置。
+- 拖动文字块四角控制点可等比缩放，字号元数据同步缩放。
 - 文字内容与样式保存在 `.paligraph` 中，重新导入后仍可再次编辑。
 
 ![插入文字与字体设置](docs/text.png)
@@ -95,7 +96,7 @@ Paligraph Canvas 是一个基于 Web 的笔记绘图软件：一张无限画布�
 
 - 套索圈选笔迹和画布图片，浮动工具条显示已选项目数量。
 - 直接点击图片即可选中；拖动选区移动；拖动上方圆形手柄旋转；支持按钮旋转 90°。
-- 选中图片后拖动四角控制点可**等比缩放**，对角保持固定，支持撤销/重做。
+- 选中任意对象（笔迹、图形、图片或文字）后拖动四角控制点可**等比缩放**，对角保持固定；笔迹宽度、图形线宽、文字字号会一起缩放，支持撤销/重做。
 - 复制、再制、删除、取消选择；`Ctrl/⌘ + C / V` 使用会话剪贴板，跨笔记也能粘贴图片。
 - 撤销 / 重做覆盖绘制、擦除、图片插入、移动、旋转、复制粘贴与清空画布。
 - 对象擦除、像素擦除、撤销历史均为有界操作，不会无限堆积。
@@ -214,7 +215,7 @@ Paligraph Canvas 是一个基于 Web 的笔记绘图软件：一张无限画布�
 npm install
 npm run dev        # http://localhost:4173
 npm run typecheck  # TypeScript
-npm test           # Vitest · 70 tests
+npm test           # Vitest · 71 tests
 npm run build      # 生产构建到 dist/
 npm run preview    # 预览构建，端口 4173
 ```
@@ -435,7 +436,7 @@ npm test
 npm run build
 ```
 
-当前验证结果：**70 个单元测试通过**，TypeScript 严格模式无错误，生产构建成功。
+当前验证结果：**71 个单元测试通过**，TypeScript 严格模式无错误，生产构建成功。
 
 浏览器 QA 需要先运行 `npm run preview`，并使用本地 Edge/Chrome：
 
@@ -459,6 +460,7 @@ npm run qa:wco          # 沉浸式标题栏、窗口拖动区与系统按钮避
 npm run qa:backup       # 超过 100 笔的备份提醒与可编辑文件导出
 npm run qa:images       # 插入图片、选中、旋转、复制、删除、撤销
 npm run qa:image-resize # 图片角点等比缩放与撤销
+npm run qa:object-scale # 图形笔迹与文字块的角点缩放
 npm run qa:pressure    # 压感强度、压感算法与鼠标慢写/快写差异
 npm run qa:color-mix   # 笔刷混色、重叠颜色与实时/最终像素一致性
 npm run qa:note-context # 笔记列表右键与三点菜单一致性

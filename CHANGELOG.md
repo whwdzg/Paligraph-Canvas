@@ -2,6 +2,15 @@
 
 All notable changes to Paligraph Canvas are documented here. The project follows a simple semantic-ish versioning scheme while the document schema stays at version 1.
 
+## [1.18.1] — 2026-12-02
+
+### Fixed
+
+- Corner-handle scaling now works for every selected object, not only images: freehand strokes, inserted shapes, canvas images and text blocks.
+- Scaling strokes transforms their points and stroke width around the fixed opposite corner; shapes keep their geometry and line width proportional.
+- Text blocks continue to scale their stored font size, so later editing stays consistent.
+- Added `scaleStroke` unit coverage and `qa:object-scale` for text blocks and inserted shapes; 71 unit tests pass.
+
 ## [1.18.0] — 2026-12-02
 
 ### Titlebar rename and note actions

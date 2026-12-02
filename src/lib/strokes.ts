@@ -155,6 +155,18 @@ export function makeSelection(
   return bounds ? { ids: [...ids], imageIds: [...imageIds], bounds, rotation: 0 } : null;
 }
 
+export function scaleStroke(stroke: Stroke, scale: number, origin: { x: number; y: number }): Stroke {
+  return {
+    ...stroke,
+    size: stroke.size * scale,
+    points: stroke.points.map((point) => ({
+      ...point,
+      x: origin.x + (point.x - origin.x) * scale,
+      y: origin.y + (point.y - origin.y) * scale,
+    })),
+  };
+}
+
 export function translateStroke(stroke: Stroke, dx: number, dy: number): Stroke {
   return {
     ...stroke,

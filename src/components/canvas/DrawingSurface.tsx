@@ -36,6 +36,7 @@ import {
   createId,
   createSeed,
   finishStroke,
+  scaleStroke,
   imagesInLasso,
   makeSelection,
   strokeIntersectsEraser,
@@ -158,6 +159,7 @@ interface SelectionInteraction {
   resizeCorner?: number;
   resizeAnchor?: InkPoint;
   resizeStartCorner?: InkPoint;
+  resizeStartStrokes?: Stroke[];
   resizeStartImages?: NoteImage[];
   resizeBefore?: DocumentSnapshot;
   resizeScale?: number;
@@ -1186,6 +1188,7 @@ export const DrawingSurface = forwardRef<DrawingSurfaceHandle, DrawingSurfacePro
   const abortTransientInteraction = useCallback(() => {
     const interruptedSelection = selectionInteractionRef.current;
     if (interruptedSelection?.mode === 'resize' && interruptedSelection.resizeBefore) {
+      strokesRef.current = interruptedSelection.resizeBefore.strokes;
       imagesRef.current = interruptedSelection.resizeBefore.images;
       selectionRef.current = interruptedSelection.startSelection;
       callbacksRef.current.onSelectionChange(interruptedSelection.startSelection);
@@ -1555,6 +1558,7 @@ export const DrawingSurface = forwardRef<DrawingSurfaceHandle, DrawingSurfacePro
         interaction.resizeCorner = corner;
         interaction.resizeStartCorner = points[corner];
         interaction.resizeAnchor = points[(corner + 2) % 4];
+        interaction.resizeStartStrokes = strokesRef.current;
         interaction.resizeStartImages = imagesRef.current;
         interaction.resizeBefore = snapshot();
         interaction.resizeScale = 1;
@@ -1584,10 +1588,15 @@ export const DrawingSurface = forwardRef<DrawingSurfaceHandle, DrawingSurfacePro
       if (interaction.mode === 'resize') {
         const anchor = interaction.resizeAnchor;
         const startCorner = interaction.resizeStartCorner;
+        const startStrokes = interaction.resizeStartStrokes;
         const startImages = interaction.resizeStartImages;
-        if (!anchor || !startCorner || !startImages) return;
+        if (!anchor || !startCorner || !startStrokes || !startImages) return;
         const startDistance = Math.max(1, distance(anchor.x, anchor.y, startCorner.x, startCorner.y));
         const scale = clamp(distance(anchor.x, anchor.y, world.x, world.y) / startDistance, 0.08, 12);
+        const selectedStrokeIds = new Set(interaction.startSelection.ids);
+        const nextStrokes = startStrokes.map((stroke) =>
+          selectedStrokeIds.has(stroke.id) ? scaleStroke(stroke, scale, anchor) : stroke,
+        );
         const selectedIds = new Set(interaction.startSelection.imageIds);
         const nextImages = startImages.map((image) => {
           if (!selectedIds.has(image.id)) return image;
@@ -1603,11 +1612,12 @@ export const DrawingSurface = forwardRef<DrawingSurfaceHandle, DrawingSurfacePro
           };
         });
         interaction.resizeScale = scale;
+        strokesRef.current = nextStrokes;
         imagesRef.current = nextImages;
-        const nextSelection = makeSelection(strokesRef.current, interaction.startSelection.ids, nextImages, interaction.startSelection.imageIds);
+        const nextSelection = makeSelection(nextStrokes, interaction.startSelection.ids, nextImages, interaction.startSelection.imageIds);
         selectionRef.current = nextSelection;
         callbacksRef.current.onSelectionChange(nextSelection);
-        markDirty({ media: true, overlay: true });
+        markDirty({ media: true, ink: true, overlay: true });
         return;
       }
       if (interaction.mode === 'move') {
@@ -1661,7 +1671,10 @@ export const DrawingSurface = forwardRef<DrawingSurfaceHandle, DrawingSurfacePro
       hiddenRef.current = new Set();
       hiddenImageIdsRef.current = new Set();
       if (!before || Math.abs(scale - 1) < 0.01) {
-        if (before) imagesRef.current = before.images;
+        if (before) {
+          strokesRef.current = before.strokes;
+          imagesRef.current = before.images;
+        }
         const selection = makeSelection(strokesRef.current, interaction.startSelection.ids, imagesRef.current, interaction.startSelection.imageIds);
         selectionRef.current = selection;
         callbacksRef.current.onSelectionChange(selection);
@@ -1842,7 +1855,7 @@ export const DrawingSurface = forwardRef<DrawingSurfaceHandle, DrawingSurfacePro
             beginSelectionInteraction(event.pointerId, world, 'rotate', selection);
             return;
           }
-          if (!selection.ids.length && selection.imageIds.length) {
+          if (selection.ids.length || selection.imageIds.length) {
             const corner = geometry.corners.findIndex((point) => distance(screen.x, screen.y, point.x, point.y) <= 16);
             if (corner >= 0) {
               event.preventDefault();

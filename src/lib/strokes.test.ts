@@ -8,6 +8,7 @@ import {
   makeSelection,
   moveStrokes,
   rotateStrokes,
+  scaleStroke,
   smoothStrokePressure,
   strokeIntersectsEraser,
   strokesInLasso,
@@ -60,6 +61,14 @@ describe('stroke operations', () => {
     });
     expect(stroke?.points).toEqual(points);
     expect(stroke?.seed).toBe(98765);
+  });
+
+  it('scales stroke geometry and width around an anchor', () => {
+    const stroke = makeStroke([point(10, 10), point(30, 20)], { size: 4 });
+    const scaled = scaleStroke(stroke, 2, { x: 10, y: 10 });
+    expect(scaled.points).toEqual([point(10, 10), point(50, 30)]);
+    expect(scaled.size).toBe(8);
+    expect(scaled.id).toBe(stroke.id);
   });
 
   it('smoothes noisy pressure while keeping the endpoints', () => {
