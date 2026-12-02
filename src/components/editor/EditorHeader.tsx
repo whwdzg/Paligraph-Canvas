@@ -71,6 +71,7 @@ export function EditorHeader({
   const [exportOpen, setExportOpen] = useState(false);
   const exportButtonRef = useRef<HTMLButtonElement>(null);
   const exportMenuRef = useRef<HTMLDivElement>(null);
+  const titleInputRef = useRef<HTMLInputElement>(null);
   const outsideRefs = useMemo(() => [exportButtonRef, exportMenuRef], []);
   useClickOutside(outsideRefs, () => setExportOpen(false), exportOpen);
 
@@ -80,8 +81,17 @@ export function EditorHeader({
         <button type="button" className="icon-button mobile-sidebar-button" onClick={onOpenSidebar} aria-label={t('sidebar.open')}>
           <Navigation24Regular />
         </button>
-        <div className="title-stack">
+        <div
+          className="title-stack"
+          onDoubleClick={(event) => {
+            if ((event.target as HTMLElement).closest('button')) return;
+            event.preventDefault();
+            titleInputRef.current?.focus();
+            titleInputRef.current?.select();
+          }}
+        >
           <input
+            ref={titleInputRef}
             className="note-title-input"
             value={note.title}
             placeholder={t('note.untitled')}

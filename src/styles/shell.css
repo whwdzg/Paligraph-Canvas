@@ -2019,8 +2019,8 @@
 }
 
 .app-shell.is-wco .editor-header .title-stack {
-  -webkit-app-region: drag;
-  app-region: drag;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
 }
 
 .app-shell.is-wco .editor-header .note-title-input {

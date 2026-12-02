@@ -3,7 +3,7 @@
 **灵感，落于笔尖。** A local-first notebook for ink, Markdown and the ideas in between.
 
 [![Deploy to GitHub Pages](https://github.com/whwdzg/Paligraph-Canvas/actions/workflows/deploy.yml/badge.svg)](https://github.com/whwdzg/Paligraph-Canvas/actions/workflows/deploy.yml)
-![Version](https://img.shields.io/badge/version-1.17.1-2b7fff)
+![Version](https://img.shields.io/badge/version-1.18.0-2b7fff)
 ![License](https://img.shields.io/badge/license-GPL--3.0--or--later-4c1)
 
 Paligraph Canvas 是一个基于 Web 的笔记绘图软件：一张无限画布、一套接近 Apple Notes 的悬浮工具栏、Fluent Design Sun Valley 的材质，以及可选的液态玻璃（liquid glass）质感。它把笔迹数据和 Markdown 都留在这台设备上，并可以在需要时导出为 PDF 或 Markdown。
@@ -116,6 +116,7 @@ Paligraph Canvas 是一个基于 Web 的笔记绘图软件：一张无限画布�
 - 新建笔记会落在当前选中的文件夹；也可以在“未分类”和“全部笔记”之间切换。
 - 每篇笔记右侧的三个点可以**移动到文件夹**或直接导出 PDF、Markdown、PNG、SVG、`.paligraph`。
 - **右键笔记卡片**与点击三个点打开完全相同的菜单，菜单会出现在鼠标位置；多选模式下不弹出单篇菜单。
+- 菜单第一项**重命名**会切换到该笔记并聚焦、全选标题，直接输入即可改名。
 
 ### Markdown / Obsidian
 
@@ -178,7 +179,8 @@ Paligraph Canvas 是一个基于 Web 的笔记绘图软件：一张无限画布�
 - **本地文件关联**：安装后的 Chromium PWA（Windows Edge/Chrome）注册 `.paligraph` 文件处理器，可从资源管理器右键 → **打开方式 → Paligraph**，或将其设为默认应用；也支持一次选择多个 `.paligraph` 文件。
 - 文件关联通过 Web App Manifest 的 `file_handlers` 和 `launchQueue` 实现；已安装旧版本时需更新或重新安装一次 PWA，让 Windows 重新注册文件类型。Firefox/Safari 不支持该系统级文件关联。
 - **沉浸式标题栏**：安装后的 Chromium PWA 使用 Window Controls Overlay，应用页眉占据原生标题栏区域，原生最小化/最大化/关闭按钮叠加在右侧。
-- 页眉空白区域可拖动窗口，双击可最大化；按钮、标题输入框和导出菜单均标记为不可拖动，避免误操作。
+- 页眉空白区域可拖动窗口；按钮、标题输入框和导出菜单均标记为不可拖动，避免误操作。
+- 双击标题区域会聚焦并全选笔记名称，直接进入重命名，不会触发窗口最大化。
 - 普通浏览器或不支持 WCO 的环境自动回退到普通独立窗口；已安装旧版 PWA 建议更新或重装一次以启用新的 `display_override`。
 - **PWABuilder / 商店打包**：Manifest 提供 192/512 PNG 图标、独立 512 maskable 图标、宽屏 1280×720 与窄屏 390×844 截图、快捷键图标类型、`handle_links`、`edge_side_panel` 与空的相关原生应用列表。
 - 已按 PWABuilder Manifest 校验规则验证：必填字段全部通过，推荐字段（含截图）全部通过；未启用的分享目标、自定义协议和 Windows 小组件等可选原生能力不会伪造声明。

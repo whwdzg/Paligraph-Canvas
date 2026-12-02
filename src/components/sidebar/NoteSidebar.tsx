@@ -18,6 +18,7 @@ import {
 
   Image24Regular,
   MoreHorizontal24Regular,
+  Rename24Regular,
   Save24Regular,
   Search24Regular,
   ShieldCheckmark24Regular,
@@ -58,6 +59,7 @@ interface NoteSidebarProps {
   onMoveNote: (note: Note) => void;
   onExportNote: (note: Note, format: NoteExportFormat) => void;
   onCreateFolder: (parentId: string | null) => void;
+  onRenameNote: (note: Note) => void;
   onRenameFolder: (folder: NoteFolder) => void;
   onDeleteFolder: (folder: NoteFolder) => void;
   selectionMode: boolean;
@@ -105,6 +107,7 @@ export function NoteSidebar({
   onMoveNote,
   onExportNote,
   onCreateFolder,
+  onRenameNote,
   onRenameFolder,
   onDeleteFolder,
   selectionMode,
@@ -539,6 +542,17 @@ export function NoteSidebar({
               role="menu"
               style={{ top: menuPosition.top, left: menuPosition.left }}
             >
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  closeMenus();
+                  onRenameNote(activeMenuNote);
+                }}
+              >
+                <Rename24Regular />
+                {t('noteMenu.rename')}
+              </button>
               <button
                 type="button"
                 role="menuitem"

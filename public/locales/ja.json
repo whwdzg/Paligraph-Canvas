@@ -416,5 +416,6 @@
   "appearance.pressureStrength": "筆圧の強さ",
   "appearance.pressureStrengthHint": "筆圧による線幅変化の全体量。0% では均一な線になります。",
   "appearance.pressureAlgorithm": "筆圧アルゴリズム",
-  "appearance.pressureAlgorithmHint": "マウス、タッチ、筆圧非対応ペンでは、速度と停止時間から筆圧を推定します。"
+  "appearance.pressureAlgorithmHint": "マウス、タッチ、筆圧非対応ペンでは、速度と停止時間から筆圧を推定します。",
+  "noteMenu.rename": "名前を変更"
 }

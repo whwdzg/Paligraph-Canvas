@@ -416,5 +416,6 @@
   "appearance.pressureStrength": "压感强度",
   "appearance.pressureStrengthHint": "整体增强或减弱压力对线宽的影响；0% 为均匀线条。",
   "appearance.pressureAlgorithm": "压感算法",
-  "appearance.pressureAlgorithmHint": "对鼠标、触摸或无压感手写笔，根据运笔速度与停顿估算压感。"
+  "appearance.pressureAlgorithmHint": "对鼠标、触摸或无压感手写笔，根据运笔速度与停顿估算压感。",
+  "noteMenu.rename": "重命名"
 }

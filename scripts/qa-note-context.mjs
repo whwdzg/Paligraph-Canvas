@@ -33,8 +33,15 @@ await page.mouse.click(box.x + 40, box.y + 30, { button: 'right' });
 await page.waitForTimeout(200);
 const rightMenu = await page.locator('.note-menu.is-floating').innerText();
 const rightBox = await page.locator('.note-menu.is-floating').boundingBox();
-await page.locator('.note-menu-scrim').click({ position: { x: 5, y: 5 } });
-await page.waitForTimeout(150);
+await page.getByRole('menuitem', { name: '重命名' }).click();
+await page.waitForTimeout(250);
+const renameState = await page.evaluate(() => {
+  const input = document.querySelector('.note-title-input');
+  return {
+    focused: document.activeElement === input,
+    selected: input instanceof HTMLInputElement && input.selectionStart === 0 && input.selectionEnd === input.value.length,
+  };
+});
 
 await card.locator('..').locator('.note-menu-trigger').click();
 await page.waitForTimeout(150);
@@ -44,10 +51,17 @@ console.log(JSON.stringify({
   rightMenu,
   dotMenu,
   rightBox,
+  renameState,
   sameItems: rightMenu === dotMenu,
-  hasItems: /移动到文件夹/.test(rightMenu) && /删除笔记/.test(rightMenu),
+  hasItems: /重命名/.test(rightMenu) && /移动到文件夹/.test(rightMenu) && /删除笔记/.test(rightMenu),
   nearPointer: rightBox.x >= 8 && rightBox.y >= 8,
-  pass: rightMenu === dotMenu && /移动到文件夹/.test(rightMenu) && /删除笔记/.test(rightMenu) && errors.length === 0,
+  pass: rightMenu === dotMenu
+    && /重命名/.test(rightMenu)
+    && /移动到文件夹/.test(rightMenu)
+    && /删除笔记/.test(rightMenu)
+    && renameState.focused
+    && renameState.selected
+    && errors.length === 0,
   errors,
 }, null, 2));
 await browser.close();

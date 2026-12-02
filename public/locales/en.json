@@ -416,5 +416,6 @@
   "appearance.pressureStrength": "Pressure strength",
   "appearance.pressureStrengthHint": "Overall gain for pressure-driven width. 0% draws uniform lines.",
   "appearance.pressureAlgorithm": "Pressure algorithm",
-  "appearance.pressureAlgorithmHint": "For mice, touch and pens without pressure, estimate pressure from stroke speed and pauses."
+  "appearance.pressureAlgorithmHint": "For mice, touch and pens without pressure, estimate pressure from stroke speed and pauses.",
+  "noteMenu.rename": "Rename"
 }

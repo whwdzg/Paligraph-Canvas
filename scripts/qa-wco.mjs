@@ -42,7 +42,9 @@ const state = await page.evaluate(() => {
   const button = header?.querySelector('button');
   const sidebar = document.querySelector('.sidebar');
   const actions = header?.querySelector('.editor-actions');
+  const titleStack = header?.querySelector('.title-stack');
   const headerStyle = header ? getComputedStyle(header) : null;
+  const titleStyle = titleStack ? getComputedStyle(titleStack) : null;
   return {
     className: shell?.className ?? '',
     shellPaddingTop: shell ? getComputedStyle(shell).paddingTop : '',
@@ -55,6 +57,7 @@ const state = await page.evaluate(() => {
     buttonRegion: button
       ? getComputedStyle(button).getPropertyValue('app-region') || getComputedStyle(button).getPropertyValue('-webkit-app-region') || ''
       : '',
+    titleStackRegion: titleStyle?.getPropertyValue('app-region') || titleStyle?.getPropertyValue('-webkit-app-region') || '',
     sidebarTop: sidebar?.getBoundingClientRect().top ?? 0,
     actionsRight: actions?.getBoundingClientRect().right ?? 0,
     viewport: window.innerWidth,
@@ -66,6 +69,15 @@ const manifest = await page.evaluate(async () => {
   return value.display_override ?? [];
 });
 await page.screenshot({ path: 'screenshots/wco.png' });
+await page.locator('.title-stack').dblclick();
+await page.waitForTimeout(150);
+const titleState = await page.evaluate(() => {
+  const input = document.querySelector('.note-title-input');
+  return {
+    focused: document.activeElement === input,
+    selected: input instanceof HTMLInputElement && input.selectionStart === 0 && input.selectionEnd === input.value.length,
+  };
+});
 
 const normalContext = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'zh-CN' });
 const normalPage = await normalContext.newPage();
@@ -79,7 +91,11 @@ console.log(JSON.stringify({
   state,
   manifest,
   normalClass,
+  titleState,
   pass: manifest[0] === 'window-controls-overlay'
+    && state.titleStackRegion === 'no-drag'
+    && titleState.focused
+    && titleState.selected
     && state.className.includes('is-wco')
     && state.headerPosition === 'fixed'
     && headerHeight >= 52

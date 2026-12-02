@@ -2,6 +2,16 @@
 
 All notable changes to Paligraph Canvas are documented here. The project follows a simple semantic-ish versioning scheme while the document schema stays at version 1.
 
+## [1.18.0] — 2026-12-02
+
+### Titlebar rename and note actions
+
+- Windows PWA titlebar keeps the draggable blank header region while the note title area is `no-drag`.
+- Double-clicking the title area now focuses and selects the note name for immediate editing instead of maximising the window.
+- Added **Rename** as the first item in every note menu, including the right-click menu; it selects the note, closes the sidebar on mobile and focuses/selects the title input.
+- Updated `qa:wco` to verify drag/no-drag regions and title double-click selection, and `qa:note-context` to verify rename from the context menu.
+- 70 unit tests pass.
+
 ## [1.17.1] — 2026-11-25
 
 ### Fixed

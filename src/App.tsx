@@ -676,6 +676,16 @@ export default function App() {
     if (count) showToast(t('toast.notesMoved', { count }), 'success');
   };
 
+  const handleRenameNote = (note: Note): void => {
+    store.selectNote(note.id);
+    setSidebarOpen(false);
+    window.setTimeout(() => {
+      const input = document.querySelector<HTMLInputElement>('.note-title-input');
+      input?.focus();
+      input?.select();
+    }, 60);
+  };
+
   const openCreateFolder = (parentId: string | null): void => {
     setFolderDialog({ mode: 'create', parentId, initialName: '' });
   };
@@ -792,6 +802,7 @@ export default function App() {
         onMoveNote={(note) => setMoveRequest({ ids: [note.id] })}
         onExportNote={(note, format) => void handleExportNote(note, format)}
         onCreateFolder={openCreateFolder}
+        onRenameNote={handleRenameNote}
         onRenameFolder={openRenameFolder}
         onDeleteFolder={setFolderToDelete}
         selectionMode={selectionMode}
